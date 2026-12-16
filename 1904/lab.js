@@ -24,6 +24,7 @@ const COMMON = {
   stopped: { zh: "另一个实验开始了，这个已暂停", en: "Paused: another experiment started" },
   hint: { zh: "拖动旋转 · 双指或滚轮缩放", en: "Drag to turn · pinch or scroll to zoom" },
   max: { zh: "全屏", en: "Full screen" },
+  notes: { zh: "说明", en: "Notes" },
   unmax: { zh: "退出全屏", en: "Exit full screen" },
   nogl: { zh: "这台设备不能显示三维画面，下面的读数仍然有效。", en: "This device cannot show the 3D view; the readings below still work." },
 };
@@ -113,9 +114,11 @@ export function startLab(dev) {
   }
   const reads = document.createElement("div"); reads.className = "reads"; panel.appendChild(reads);
   const rv = {};
-  for (const r of dev.readouts) { const k = document.createElement("div"); k.className = "k"; k.textContent = tr(r.label); const v = document.createElement("div"); v.className = "v" + (r.cls ? " " + r.cls : ""); reads.appendChild(k); reads.appendChild(v); rv[r.id] = v; }
+  // one row per readout: label left, value right; a value too long for the row wraps onto its own line under the label
+  for (const r of dev.readouts) { const row = document.createElement("div"); row.className = "row"; const k = document.createElement("div"); k.className = "k"; k.textContent = tr(r.label); const v = document.createElement("div"); v.className = "v" + (r.cls ? " " + r.cls : ""); row.appendChild(k); row.appendChild(v); reads.appendChild(row); rv[r.id] = v; }
   function updateReads() { const o = dev.read(state); for (const id in rv) rv[id].textContent = o[id] ?? "–"; }
-  if (dev.foot) { const f = document.createElement("div"); f.className = "foot"; f.innerHTML = tr(dev.foot); panel.appendChild(f); }
+  // sources and model notes: folded by default, opened on a tap
+  if (dev.foot) { const d = document.createElement("details"); d.className = "notes"; const s = document.createElement("summary"); s.textContent = tr(COMMON.notes); const f = document.createElement("div"); f.className = "foot"; f.innerHTML = tr(dev.foot); d.appendChild(s); d.appendChild(f); panel.appendChild(d); }
   for (const c of dev.controls) if (c.type === "select") fillSelect(c);
   refreshUI(); updateReads();
 

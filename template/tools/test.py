@@ -107,6 +107,31 @@ with sync_playwright() as pw:
         shot(pg, "desktop_5_fullscreen_zh.png")
         pg.click(".max"); pg.wait_for_timeout(500)
         check("desktop: the button leaves full screen again", not pg.evaluate("!!document.fullscreenElement"))
+        # readouts: for every choice of every button row and menu, no label is squeezed (a long value wraps under its label instead)
+        KW = "Math.min(...[...document.querySelectorAll('.reads .k')].map(e => e.getBoundingClientRect().width))"
+        PW = "document.querySelector('.reads').getBoundingClientRect().width"
+        def sweep_labels():
+            worst = (1e9, "")
+            for si in range(max(1, pg.locator(".seg button").count())):
+                if pg.locator(".seg button").count(): pg.locator(".seg button").nth(si).click()
+                for oi in range(max(1, pg.locator("select option").count())):
+                    if pg.locator("select").count(): pg.select_option("select", index=oi)
+                    w = pg.evaluate(KW)
+                    if w < worst[0]: worst = (w, pg.evaluate("JSON.stringify(window.__lab.read())")[:120])
+            return worst
+        pw_ = pg.evaluate(PW); worst = sweep_labels()
+        check("desktop: every readout label keeps at least half the panel width", worst[0] >= 0.5 * pw_, f"narrowest {worst[0]:.0f} of {pw_:.0f} px at {worst[1]}")
+        pg.locator(".seg button").nth(1).click(); pg.select_option("select", index=0); pg.wait_for_timeout(300)
+        shot(pg, "desktop_6_long_value_zh.png")
+        st = pg.add_style_tag(content=".reads{display:grid!important;grid-template-columns:1fr auto!important}.reads .row{display:contents!important}")
+        check("control: the old two-column readouts fail that reading", sweep_labels()[0] < 0.5 * pw_)
+        pg.evaluate("s => s.remove()", st)
+        # notes: folded until tapped
+        if pg.locator(".notes").count():
+            check("desktop: notes folded by default", pg.locator(".notes .foot").is_hidden())
+            pg.click(".notes > summary"); pg.wait_for_timeout(200)
+            check("desktop: a tap on Notes opens them", pg.locator(".notes .foot").is_visible())
+            shot(pg, "desktop_7_notes_open_zh.png")
         ctx.close()
 
         # ---- phone (Chromium mobile emulation at iPhone 13 size) ----
