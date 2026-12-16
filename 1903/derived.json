@@ -1,0 +1,15 @@
+{
+ "A_Ra_per_g": 36576692185.47758,
+ "A_natU_per_g": 25263.442255852893,
+ "Ra_over_natU": 1447811.1025034087,
+ "alpha_range_paper_mg_cm2": 2.8564228401396563,
+ "beta_range_g_cm2": 1.088844388697956,
+ "quartz_C_per_g": 2.2555295e-12,
+ "uranium_balance_g_per_s": 10.197162129779283,
+ "cal_per_MeV": 5.042264762115134,
+ "heat_sealed_60d": 123.07982918508881,
+ "heat_radium_alone": 24.56087165626282,
+ "curie_laborde_per_g_Ra": 110.34925005908647,
+ "r_alpha_1T_cm": 31.507680607773736,
+ "ratio_Ra_month": 5791760.784821592
+}

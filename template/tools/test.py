@@ -112,18 +112,22 @@ with sync_playwright() as pw:
         PW = "document.querySelector('.reads').getBoundingClientRect().width"
         def sweep_labels():
             worst = (1e9, "")
-            for si in range(max(1, pg.locator(".seg button").count())):
-                if pg.locator(".seg button").count(): pg.locator(".seg button").nth(si).click()
-                for oi in range(max(1, pg.locator("select option").count())):
-                    if pg.locator("select").count(): pg.select_option("select", index=oi)
+            segb = pg.locator(".seg").first.locator("button"); sel = pg.locator("select").first
+            for si in range(max(1, segb.count() if pg.locator(".seg").count() else 0)):
+                if pg.locator(".seg").count(): segb.nth(si).click()
+                for oi in range(max(1, sel.locator("option").count() if pg.locator("select").count() else 0)):
+                    if pg.locator("select").count(): sel.select_option(index=oi)
                     w = pg.evaluate(KW)
                     if w < worst[0]: worst = (w, pg.evaluate("JSON.stringify(window.__lab.read())")[:120])
             return worst
         pw_ = pg.evaluate(PW); worst = sweep_labels()
         check("desktop: every readout label keeps at least half the panel width", worst[0] >= 0.5 * pw_, f"narrowest {worst[0]:.0f} of {pw_:.0f} px at {worst[1]}")
-        pg.locator(".seg button").nth(1).click(); pg.select_option("select", index=0); pg.wait_for_timeout(300)
+        if pg.locator(".seg").count() and pg.locator(".seg").first.locator("button").count() > 1: pg.locator(".seg").first.locator("button").nth(1).click()
+        if pg.locator("select").count(): pg.locator("select").first.select_option(index=0)
+        pg.wait_for_timeout(300)
         shot(pg, "desktop_6_long_value_zh.png")
-        st = pg.add_style_tag(content=".reads{display:grid!important;grid-template-columns:1fr auto!important}.reads .row{display:contents!important}")
+        st = pg.add_style_tag(content=".reads{display:grid!important;grid-template-columns:1fr auto!important}.reads .row{display:contents!important}"
+                               ".reads .v::after{content:' long value long value long value long value'}")   # a long value, whatever the device shows
         check("control: the old two-column readouts fail that reading", sweep_labels()[0] < 0.5 * pw_)
         pg.evaluate("s => s.remove()", st)
         # notes: folded until tapped
@@ -161,19 +165,27 @@ with sync_playwright() as pw:
         # layout: while a finger drags the last slider, the apparatus and the readouts are on screen and the page itself did not scroll
         VIS = """(sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return r.height > 0 && r.top >= -1 && r.bottom <= innerHeight + 1; }"""
         both = lambda fr: fr.evaluate(f"({VIS})('.stage') && ({VIS})('.reads') && window.scrollY === 0")
-        sl = pg.locator('input[type="range"]').last; sl.scroll_into_view_if_needed(); pg.wait_for_timeout(300)
-        b = sl.bounding_box(); v0 = sl.input_value()
-        fr0 = pg.evaluate("""() => { const i = [...document.querySelectorAll('input[type="range"]')].pop(); return (i.value - i.min) / (i.max - i.min); }""")
-        tx, ty = b["x"] + 8 + (b["width"] - 16) * fr0, b["y"] + b["height"] / 2
-        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": tx, "y": ty}]})
-        for i in range(1, 9):
-            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": tx - 9 * i, "y": ty}]})
-        pg.wait_for_timeout(700)
-        shot(pg, "phone_5_dragging_slider_en.png")
-        mid = (sl.input_value(), both(pg), None, pg.evaluate("document.querySelector('.panel').scrollTop"))
-        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
-        check("phone: the finger moved the slider", mid[0] != v0, f"{v0} -> {mid[0]}")
-        check("phone: while dragging, apparatus + readouts on screen, page not scrolled", mid[1], f"panel scrolled {mid[3]} px inside its frame")
+        HAS_SL = pg.locator('input[type="range"]').count() > 0
+        sl = pg.locator('input[type="range"]').last if HAS_SL else pg.locator(".ctl").last
+        sl.scroll_into_view_if_needed(); pg.wait_for_timeout(300)
+        b = sl.bounding_box(); v0 = sl.input_value() if HAS_SL else None
+        if HAS_SL:
+            fr0 = pg.evaluate("""() => { const i = [...document.querySelectorAll('input[type="range"]')].pop(); return (i.value - i.min) / (i.max - i.min); }""")
+            tx, ty = b["x"] + 8 + (b["width"] - 16) * fr0, b["y"] + b["height"] / 2
+            dx = -9 if fr0 > 0.5 else 9
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": tx, "y": ty}]})
+            for i in range(1, 9):
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": tx + dx * i, "y": ty}]})
+            pg.wait_for_timeout(700)
+            shot(pg, "phone_5_dragging_slider_en.png")
+            mid = (sl.input_value(), both(pg), None, pg.evaluate("document.querySelector('.panel').scrollTop"))
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            check("phone: the finger moved the slider", mid[0] != v0, f"{v0} -> {mid[0]}")
+            check("phone: while dragging, apparatus + readouts on screen, page not scrolled", mid[1], f"panel scrolled {mid[3]} px inside its frame")
+        else:
+            pg.evaluate("document.querySelector('.panel').scrollTop = 1e6"); pg.wait_for_timeout(300)
+            shot(pg, "phone_5_controls_end_en.png")
+            check("phone (no slider): controls scrolled to the end, apparatus + readouts on screen", both(pg))
         # control: the previous layout (everything in one tall page) must fail the same reading
         pg.add_style_tag(content="html,body{height:auto!important;overflow:visible!important}.lab{height:auto!important}.stage{flex:none!important;height:62vh!important}"
                                  ".panel{overflow:visible!important}.panel>.reads{order:5!important;position:static!important}")
@@ -191,7 +203,7 @@ with sync_playwright() as pw:
         try:
             pg.goto(f"{HOST}_embed_{YEAR}.html"); pg.wait_for_timeout(1500)
             fr = pg.frames[1]; fr.locator(".poster").tap(); pg.wait_for_timeout(1500)
-            fr.locator('input[type="range"]').last.scroll_into_view_if_needed(); pg.wait_for_timeout(300)
+            fr.locator('.ctl').last.scroll_into_view_if_needed(); pg.wait_for_timeout(300)
             h = pg.evaluate("document.getElementById('L').getBoundingClientRect().height")
             check("embedded at 90svh: scrolled to the last slider, apparatus + readouts still in the frame", both(fr), f"iframe {h:.0f} px")
             pg.locator("#L").screenshot(path=os.path.join(SHOTS, "phone_7_embedded_90svh_zh.png"))

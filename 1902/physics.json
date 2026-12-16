@@ -1,0 +1,91 @@
+{
+  "_note": "Numbers the 1902 lab (the Zeeman effect) computes from. Each carries its source. verify_lab.py recomputes every derived value from these and fails on a mismatch.",
+  "constants": {
+    "e_over_m_C_per_kg": 1.75882000838e11,
+    "muB_over_h_Hz_per_T": 1.39962449171e10,
+    "muB_J_per_T": 9.2740100657e-24,
+    "h_J_s": 6.62607015e-34,
+    "c_m_per_s": 299792458,
+    "g_s": 2.00231930436,
+    "emu_charge_C": 10,
+    "source": "CODATA 2022 (NIST Reference on Constants): electron charge to mass quotient, Bohr magneton, Bohr magneton in Hz/T (the three NIST pages as saved for the 1902 physics check). h and c are exact in the SI. g_s = |g_e| of the electron, CODATA. 1 electromagnetic unit of charge = 10 C (definition of the C.G.S. electromagnetic unit)."
+  },
+  "sodium_atom": {
+    "atomic_weight": 22.98976928,
+    "u_kg": 1.66053906892e-27,
+    "source": "IUPAC standard atomic weight of sodium (a single isotope, so it is the mass of 23Na); atomic mass constant u, CODATA 2022.",
+    "status": "checked (fact-check 2026-12-16): 22.98976928 against CIAAW, u against CODATA 2022",
+    "status_note": "modern constants typed from the standard tables, not taken from a checked document of this episode"
+  },
+  "lines": {
+    "source": "NIST Atomic Spectra Database: sodium line table 588-590 nm (air wavelengths, transition rates Aki) and the level tables of Na I and Cd I (level energies in cm-1, vacuum). Term labels as in those tables.",
+    "Na_D2": { "lambda_air_nm": 588.995095, "A_per_s": 6.16e7, "E_upper_cm": 16973.36619, "E_lower_cm": 0.0,
+               "upper": { "L": 1, "S": 0.5, "J": 1.5, "term": "2P3/2" }, "lower": { "L": 0, "S": 0.5, "J": 0.5, "term": "2S1/2" } },
+    "Na_D1": { "lambda_air_nm": 589.592424, "A_per_s": 6.14e7, "E_upper_cm": 16956.17025, "E_lower_cm": 0.0,
+               "upper": { "L": 1, "S": 0.5, "J": 0.5, "term": "2P1/2" }, "lower": { "L": 0, "S": 0.5, "J": 0.5, "term": "2S1/2" } },
+    "Cd_480": { "E_upper_cm": 51483.980, "E_lower_cm": 30656.087,
+               "upper": { "L": 0, "S": 1, "J": 1, "term": "5s6s 3S1" }, "lower": { "L": 1, "S": 1, "J": 1, "term": "5s5p 3P1" } },
+    "Cd_644": { "E_upper_cm": 59219.734, "E_lower_cm": 43692.384,
+               "upper": { "L": 2, "S": 0, "J": 2, "term": "5s5d 1D2" }, "lower": { "L": 1, "S": 0, "J": 1, "term": "5s5p 1P1" } },
+    "air_index_from": "Na_D2: the ratio of its vacuum wavelength (from the level energy) to its air wavelength in the line table; used for the cadmium lines, whose wavelengths are computed from the level table"
+  },
+  "zeeman_1897": {
+    "source": "P. Zeeman, 'On the Influence of Magnetism on the Nature of the Light emitted by a Substance', Phil. Mag. 5th ser. 43 (March 1897) pp.226-239.",
+    "grating": { "radius_ft": 10, "lines_per_inch": 14938, "order": 1, "where": "p.227: 'a Rowland grating, with a radius of 10 ft., and with 14,938 lines per inch. The first spectrum was used'" },
+    "poles_apart_mm": 7, "poles_where": "p.227 §3: 'The distance between the poles was about 7 mm.'",
+    "field_CGS": 1e4, "field_where": "p.230 §14: 'the intensity of the magnetic field being about 10^4 C.G.S. units' (10^4 G = 1 T)",
+    "widening_fraction_of_D_spacing": { "num": 1, "den": 40, "where": "p.230 §14: 'The widening of the sodium lines to both sides amounted to about 1/40 of the distance between the said lines' (the fraction read on the page image; the text layer drops it)" },
+    "period_change": { "num": 1, "den": 40000, "where": "p.230 §14: a positive and negative magnetic change of 1/40,000 of the period (page image)" },
+    "e_over_m_order_emu_per_g": 1e7, "e_over_m_where": "p.235 §23: 'e/m is of the order of magnitude 10^7 electromagnetic C.G.S. units'",
+    "pierced_poles_where": "p.234 §20: 'the electromagnet of § 2, but now with pierced poles ... Between the grating and the eyepiece were placed the quarter-undulation plate and nicol'",
+    "nicol_turn_where": "p.235 §21: 'With unchanged position of the quarter-wave plate the analyser is turned round. The widened line is then, during one revolution, twice wide and twice fine.'",
+    "nicol_90_where": "p.235 §20: 'By a rotation of the analyser over 90° the light that was first extinguished will be transmitted ... At the reversal of the current the visible line moved!'",
+    "turned_90_where": "p.235 §22: 'The electromagnet was turned 90° in a horizontal plane ... The edges of the widened line now appeared to be plane polarized'",
+    "sign_1897_march": "p.235 §24: 'If the lines of force were running towards the grating, the right-handed circularly-polarized rays appeared to have the smaller period. Hence ... the positive ions revolve'",
+    "sign_1897_july": "Phil. Mag. 5th ser. 44 (July 1897) p.58, footnote: 'if the lines of force are running towards the grating, the right-handed circularly polarized rays appear to have the greater period. Hence the radiation is due chiefly to the motion of a negatively-charged particle. Probably my mistake arose from a faulty indication of the axis of the λ/4-plate used.'",
+    "cadmium_blue_nm": 480, "cadmium_where": "Phil. Mag. 5th ser. 44 (July 1897) p.57: 'the blue line (λ=480 μμ) of cadmium'"
+  },
+  "zeeman_lecture_1903": {
+    "source": "P. Zeeman, 'Light Radiation in a Magnetic Field', Nobel lecture, 2 May 1903 (English text, nobelprize.org).",
+    "widening_fraction_den": 30, "widening_angstrom": 0.2,
+    "widening_where": "'it corresponded to a thirtieth of the distance between the two sodium lines, say two tenths of an Angstrom'",
+    "D_period_ratio_den": 1000, "D_period_where": "'the periods of oscillation of which differ only very slightly (1 in 1000)'",
+    "grating_lines": 50000, "grating_width_cm": 10,
+    "grating_where": "'Most physics institutes possess this polished metal mirror with a very large number of grooves, say 50,000 over a width of 10 cm' (a general description, not the count of Zeeman's own grating)",
+    "e_over_m_where": "'it is 10^7 c.g.s. units per gram, a colossal number even for the physicist, since it is 1,000 times as great as ... hydrogen atoms'"
+  },
+  "hale_1908": {
+    "source": "G. E. Hale, 'On the Probable Existence of a Magnetic Field in Sun-Spots', Astrophysical Journal 28 (1908) pp.315-343.",
+    "field_iron_gauss": 2900, "iron_where": "p.327, after Table I 'Iron Doublets': 'The mean value of this ratio, 5.1, gives an approximate measure of the strength of the field in spots, which comes out about 2900 gausses.'",
+    "field_chromium_gauss": 2600, "chromium_where": "p.330, after Table III 'Chromium Doublets': 'The strength of the field in spots, as indicated by the mean separation of the chromium doublets, is therefore 2600 gausses.'",
+    "plate_where": "Plate XXVI: spot spectrum 5918.77-5940.87 Å, taken through a Fresnel rhomb and a Nicol prism; '(5) Spot spectrum without rhomb or Nicol, showing both components of doublets.'"
+  },
+  "phillips_1997": {
+    "source": "W. D. Phillips, 'Laser cooling and trapping of neutral atoms', Nobel lecture, 8 December 1997, p.204 last line to p.205 line 3: '...one could use a magnetic field to change the energy level separation in the atoms so as to keep them in resonance with the fixed-frequency laser (Zeeman cooling).' Fig. 4: 'Schematic representation of a Zeeman slower'.",
+    "note": "No number is taken from this lecture; the slower's numbers are computed from the sodium constants above."
+  },
+  "slower_cycle": {
+    "upper": { "L": 1, "S": 0.5, "J": 1.5, "mJ": 1.5 }, "lower": { "L": 0, "S": 0.5, "J": 0.5, "mJ": 0.5 },
+    "note": "Sodium D2, the stretched states (mJ = 3/2 up, 1/2 down) driven by circularly polarized light: the transition shifts by (g_u mJ_u - g_l mJ_l) muB B / h. Hyperfine structure is left out."
+  },
+  "printed_in_the_episode": {
+    "source": "The episode's own computed values as printed in its blog post, Appendix A (A.1 Example A1.6, A.3 Examples A3.2-A3.4, A.5 Example A5.3 and its table), computed there from the same NIST data. verify_lab.py recomputes each from the data above and compares.",
+    "step_nm_D2_1T": 0.0162, "step_GHz_1T": 13.996, "step_over_D_spacing_den": 37,
+    "omegaL_over_omega0_589_1T": 2.75e-5, "second_order_over_omega0": 3.8e-10,
+    "zeeman_e_over_m_emu_per_g": 1.60e7, "zeeman_below_today_percent": 9,
+    "g": { "2S1/2": 2.0023, "2P1/2": 0.6659, "2P3/2": 1.3341 },
+    "positions": {
+      "Cd_644": { "count": 3, "values": [-1.0, 0.0, 1.0] },
+      "Na_D1": { "count": 4, "values": [-1.334, -0.668, 0.668, 1.334] },
+      "Na_D2": { "count": 6, "values": [-1.668, -1.0, -0.334, 0.334, 1.0, 1.668] },
+      "Cd_480": { "count": 6, "values": [-2.002, -1.501, -0.501, 0.501, 1.501, 2.002] }
+    },
+    "cd480_outer_group_over_normal": 1.75,
+    "side_intensity_ratio": [1, 2, 1]
+  },
+  "drawn": {
+    "oscillator_exaggeration": 4000,
+    "note": "The oscillator device draws the change of speed of the two circles 4000 times larger than it is (at 1 T on the sodium line the real change is 2.75e-5 of the speed; drawn, 11 %). Everything else drawn is a sketch, named in each device's notes."
+  },
+  "model": "Normal Zeeman effect (Lorentz 1896, classical): an electron on a spring, omega = sqrt(omega0^2 + omegaL^2) +- omegaL with omegaL = eB/2m; each outer line moves by dnu = eB/(4 pi m) = (muB/h) B; dlambda = lambda^2 dnu / c. Today's pattern (quantum, weak field): each level splits by g muB mJ B with the Lande g (g_s = 2.0023); allowed jumps dmJ = 0 (vibration along B: seen from the side only) and +-1 (circles: from the side as lines vibrating across B at half strength, along B as circular light); strength of each jump = Wigner 3j symbol squared. A spectroscope of resolving power R shows each component as a Gaussian of full width lambda/R; 'lines you would see' = maxima of the sum. Polarization analysis: Jones matrices, quarter-wave plate diag(1, i) with the fast axis along x, Nicol transmits cos^2. Zeeman slower: resonance when the field shift muB B (g_u mJ_u - g_l mJ_l)/h equals the Doppler shift (v - v_exit)/lambda; constant deceleration eta x h A / (2 m lambda)."
+}

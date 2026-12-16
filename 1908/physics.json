@@ -1,0 +1,96 @@
+{
+  "_note": "Numbers the 1908 lab (Lippmann, colour photography by interference) computes from. Each carries its source and a status. verify_lab.py recomputes every derived value from these and fails on a mismatch. Status words: PAGE IMAGE = read on the scanned page; TEXT = read in a text layer or a born-digital article, not a page image; MODERN = a present-day value; CHOSEN = a value picked for the drawing, not a measurement; UNVERIFIED = not in a checked document, for the fact-checker.",
+
+  "gelatin": {
+    "n": 1.52,
+    "source": "Baechler, Latty, Pacholska, Lecoultre, Vetterli, Scholefield, 'Shedding light on 19th century spectra by analyzing Lippmann photography', PNAS 118(17) e2008819118 (2021), Materials and Methods: refractive index of the gelatin 'about 1.52', from the reflectance of unexposed parts of the plates.",
+    "status": "TEXT (the article's full text, Europe PMC PMC8092472); MODERN measurement on old plates"
+  },
+  "emulsion_um": {
+    "typical": [4, 10], "measured_plates": [4.2, 5.8],
+    "source": "PNAS 2021 (as above): 'the thickness of typical emulsions (4 to 10 um)'; two plates made by Lippmann's method today, 4.2 and 5.8 um by electron microscope. Lippmann's own emulsion thickness was not found.",
+    "status": "TEXT; MODERN"
+  },
+  "pnas_count": {
+    "n": 1.5, "lambda_nm": [400, 700], "Z_um": [4, 10], "printed": [26, 64],
+    "form": "4 Z n (1/lambda_min - 1/lambda_max)",
+    "source": "PNAS 2021 (as above): the number of independent samples in the depth, 26 to 64 for Z = 4 to 10 um, n = 1.5, 400-700 nm.",
+    "status": "TEXT; used as a check of how Z and n are read"
+  },
+  "lecture_1908": {
+    "swell_times": [2, 3],
+    "swell_text": "la gélatine s'est gonflée et ... les intervalles entre les images des franges d'interférence (lamelles de Zenker) sont devenus deux ou trois fois trop grands",
+    "wait_min": 1,
+    "wait_text": "Attendons une minute que l'eau s'évapore",
+    "order": ["red", "orange", "green", "blue", "violet"],
+    "order_text": "le rouge, qui correspond aux plus grandes longueurs d'onde, réapparaît d'abord, suivi de l'orange, du vert, du bleu et du violet",
+    "source": "Lippmann, 'Conférence sur la photographie des couleurs', Nobel lecture 14 Dec 1908, in Les Prix Nobel en 1908 (Stockholm, Norstedt, 1909), the lecture's p.2 (archive.org lesprixnobel1908nobe, leaf n109): the wetting done before the audience, the swelling 'two or three times', 'one minute', the order of return (five colours only, no yellow).",
+    "status": "PAGE IMAGE (checked for the film's cold open)"
+  },
+  "visible_nm": {
+    "range": [380, 780],
+    "source": "the usual limits of human vision (CIE convention). The film's check and the blog call 780 nm the edge of the infrared.",
+    "status": "MODERN convention; the edge is not sharp: the eye's sensitivity falls off gradually toward both ends"
+  },
+  "colour_names": {
+    "from_nm": [[380, "violet"], [445, "blue"], [485, "cyan"], [500, "green"], [565, "yellow"], [590, "orange"], [620, "red"], [780, "infrared"]],
+    "source": "CHOSEN: the name the readout gives each wavelength, lower edges in nm. Chosen so that 498 nm is cyan, as the film calls it, and so that the film's drying stops (below) fall in their named colours.",
+    "status": "CHOSEN"
+  },
+  "film_checked_values": {
+    "spacing_green_nm": 181, "lambda_green_nm": 550, "angle_deg": 40, "angle_inside_deg": 25.0, "lambda_at_40_nm": 498, "naive_trap_nm": 607,
+    "swell_2_green_nm": 1100, "swell_2_blue_nm": 900, "swell_3_green_nm": 1650, "violet_nm": 420, "violet_red_at": 1.55, "violet_red_nm": 651,
+    "drying_stops": { "red": 1.55, "orange": 1.45, "green": 1.31, "blue": 1.12, "violet": 1.00 },
+    "layers": { "4": 22, "10": 55, "4.2": 23, "5.8": 32 },
+    "source": "the numbers the film and its blog print (the episode's physics check and blog check): d = 550 / (2 x 1.52) = 181 nm; seen 40 deg off the normal, about 25 deg inside the gelatin and 498 nm instead of 550 (d / cos would give 607); swollen 2x the green-recorded layers send 1100 nm, the blue 900; 3x 1650; violet-recorded layers (420 nm) send red at 1.55x, 651 nm; the drying stops drawn in the film; layers in 4 / 10 / 4.2 / 5.8 um.",
+    "status": "computed in the episode's checks; recomputed here"
+  },
+
+  "mercury": {
+    "inagaki_um_n_k": [[0.38745, 0.79824, 3.29351], [0.41328, 0.89800, 3.53785], [0.44280, 1.02698, 3.80193], [0.47686, 1.18600, 4.08981], [0.51660, 1.38332, 4.40608], [0.56356, 1.62088, 4.75050], [0.61992, 1.90988, 5.14953], [0.68880, 2.28417, 5.58189], [0.77490, 2.74611, 6.05402]],
+    "source": "liquid mercury at room temperature, refractive index n and extinction k: Inagaki, Arakawa and Williams, Phys. Rev. B 23, 5246-5262 (1981), as tabulated in the refractiveindex.info database (public domain). The lab interpolates linearly between rows.",
+    "status": "MODERN; rows copied from the database file, not from the paper's own table",
+    "pnas_phase_deg": 148, "pnas_R_text": "reflecting 50.4 %", "pnas_rho": 0.71, "pnas_air_R": 0.04,
+    "pnas_source": "PNAS 2021: the mercury mirror 'advancing the phase by 148 deg' and reflecting 50.4 % (n = 1.5, citing Born and Wolf); air behind the emulsion 'leaves the phase unchanged and reflects 4 %'. The same authors (arXiv 2207.06004, p.8) give mercury rho = 0.71 and air rho = 0.2 as amplitudes. The episode's check: 0.71 is mercury's INTENSITY reflectance (Inagaki gives 0.70), so 50.4 % = 0.71 squared looks like a double squaring (INFERRED). The lab uses Inagaki's constants.",
+    "pnas_skew": "PNAS 2021 Fig. 4: 'reflection from mercury skews colors toward red, and reflection from air skews colors toward blue'; 'green is rendered bluish with air and yellowish with mercury'.",
+    "pnas_skew_status": "TEXT (Fig. 4 caption and text; located by the fact-checker)"
+  },
+  "playback_model": "Recording: light enters the emulsion and meets the mirror at depth z = 0; incident exp(-i k z) plus reflected r exp(+i k z), k = 2 pi n / lambda, r = (n - N) / (n + N) with N = n_Hg + i k_Hg (or N = 1 for air; r = -1 for an ideal mirror). Exposure I(z) = 1 + rho^2 + 2 rho cos(2 k z + phi), r = rho e^(i phi). The developed silver is taken proportional to I(z) (no threshold, no saturation). Playback (Born approximation, as in PNAS 2021): reflected amplitude at k' = integral over 0..Z of I(z) exp(2 i k' z) dz, done in closed form; brightness = its square, shown relative to its own peak. Left out: absorption in the silver, multiple reflections, the reflection at the gelatin's surface (a prism hid it), the dyes, the eye. In this model the direction of mercury's skew depends on the thickness (red at 70 of 91 thicknesses 1-10 um, red when 4-10 um are summed); air leans blue at every thickness.",
+
+  "wiener_1890": {
+    "stripes_mm": [0.5, 2],
+    "source": "O. Wiener, 'Stehende Lichtwellen und die Schwingungsrichtung polarisirten Lichtes', Annalen der Physik und Chemie N.F. 40 (1890) pp.203-243; pp.210-211 and Fig. 1: a silvered glass mirror; a very thin sensitive film on a second glass, laid on it film side toward the silver, tilted by a very small angle; the angle set by pressing on the glass while watching interference fringes in sodium light; stripes often 1/2 to 2 mm apart. p.239: the greatest chemical action is at the antinodes (Schwingungsbäuche).",
+    "status": "PAGE IMAGE (pp.210-211, 239: the episode's source checks)",
+    "model": "The standing wave above the mirror has dark planes at heights m lambda/2 (one on the silver) and bright planes between them, in air. A film tilted by alpha crosses a plane every (lambda/2)/sin(alpha) along its length: exposed stripes there, the first bright one (lambda/4)/sin(alpha) from the contact line, which itself stays clear. The air wedge between film and mirror seen in sodium light shows fringes lambda_Na/(2 sin alpha) apart: the same rule, so the sodium fringes give the stripe spacing directly (source: p.211, right after the 1/2-2 mm, 'Innerhalb einer solchen Strecke ändert sich ... um eine halbe Wellenlänge des Natriumlichtes'; checked, page image, fact-check 2026-12-16). The film's own thickness and index are left out. The light Wiener exposed with is not taken from the paper: the reader picks a wavelength."
+  },
+  "sodium_D_nm": { "D2": 588.995095, "D1": 589.592424, "source": "NIST Atomic Spectra Database, Na I, wavelengths in air", "status": "MODERN" },
+
+  "autochrome_1904": {
+    "grain_um": [15, 20], "per_mm2": [2000, 3000], "dyes": ["orange-red", "green", "violet"],
+    "source": "A. and L. Lumière, 'Sur une nouvelle méthode d'obtention de photographies en couleurs', Comptes rendus 138 (30 May 1904) p.1337: potato-starch grains 'de quinze à vingt millièmes de millimètre', three lots dyed 'rouge orangé, vert et violet', spread on a glass plate and covered with the sensitive layer; 'chaque millimètre carré de surface représente deux à trois mille petits écrans élémentaires'; exposed through the back so the light crosses the grains first, developed, and the image reversed ('on inverse l'image'), pp.1337-1338.",
+    "status": "PAGE IMAGE (p.1337, leaf n40; p.1338, leaf n41)",
+    "model": "Each grain passes only its own colour (drawn as three primaries; the real dyes' curves are not used). The emulsion behind it records how much passed; reversed, it is clear there in proportion. Seen from far enough that a grain subtends less than the eye's limit, neighbouring grains add up. Covered fraction BY AREA = count per mm2 x pi d^2 / 4. Left out: grains clumping into larger patches (they do on real plates), the black filler between grains, the dyes' real transmission."
+  },
+  "eye_limit_arcmin": { "value": 1, "source": "the usual figure for the finest detail a normal eye resolves (about one minute of arc)", "status": "UNVERIFIED (not in a checked document)" },
+
+  "electrometer": {
+    "history": "Lippmann's idea for the capillary electrometer came in Kühne's laboratory in Heidelberg; doctorate 24 July 1875 on it (Les Prix Nobel 1908; the Academy's eulogy, CR 173 p.113, page image). Waller 1887 (J. Physiol. 8, p.229, page image): with 'a Lippmann's capillary electrometer' the mercury moves 'slightly but sharply at each beat of the heart'.",
+    "gamma_max_N_per_m": 0.425, "V_max_daniell": 0.9, "daniell_V": 1.08, "V_max_V": 0.972, "rise_ratio": 1.47, "C_F_per_m2": 0.2877, "contact_deg": 140, "rho_Hg_kg_per_m3": 13546, "g_m_per_s2": 9.80665,
+    "gamma_max_source": "Gouy, Comptes rendus 146 (1908) p.1375, table: 'H2SO4 (1/6 en vol.) 43,30' mg/mm = 0.4246 N/m, the greatest tension of mercury in the one-sixth-by-volume acid Lippmann used (checked, page image, fact-check 2026-12-16)",
+    "V_max_source": "Lippmann's thesis (1875) p.16: 'maximum qui a lieu pour e = 0,9 Daniell' (checked, page image, fact-check 2026-12-16). In volts: 0.9 x 1.08 V = 0.972 V, taking a Daniell cell as 1.08 V (textbook range 1.07-1.10 V, UNVERIFIED)",
+    "rise_source": "the same page: the greatest tension is '147/100 de la valeur primitive' (358,5/750 = 0,47), 1.47 times the tension with no voltage (checked, page image, fact-check 2026-12-16)",
+    "C_source": "computed so that the parabola reproduces Lippmann's 1.47: C = 2 gamma_max (1 - 1/1.47) / V_max^2 = 0.2877 F/m2 = 28.8 uF/cm2. For comparison Grahame 1947 gives about 18 uF/cm2 on the cathodic side and 32-34 on the anodic side (text layer of a translation only)",
+    "contact_source": "NIST SP 960-17 p.50: '140 deg is often assumed' (mercury porosimetry convention, not measured on Lippmann's glass capillary; checked, page image, fact-check 2026-12-16)",
+    "rho_source": "JPCRD 23 (1994) p.809: 13545.854 kg/m3 at 20 C (checked, fact-check 2026-12-16); g = 9.80665 m/s2 standard gravity (CGPM 1901)",
+    "status": "gamma_max, V_max in Daniell, the 1.47 rise, contact angle and density: checked; the Daniell cell's volts: UNVERIFIED (textbook range); C: computed from Lippmann's rise",
+    "capillary": { "r_rest_um": 20, "taper_um_per_mm": 1.0, "source": "CHOSEN: a capillary 20 um in radius where the meniscus rests with no voltage, widening 1 um per mm upward (Lippmann's tube was drawn conical; its real dimensions are not used)", "status": "CHOSEN" },
+    "model": "V is how far the capillary's mercury is made negative against the pool. Lippmann's equation: d gamma / d E = - sigma, E the potential of the capillary's mercury and sigma the charge per area on it; E = - V, so d gamma / d V = + sigma. With a constant capacity C, gamma(V) = gamma_max - C (V - V_max)^2 / 2 and sigma = C (V_max - V): positive at rest, zero at the maximum, negative beyond it. The pressure on the column is fixed, so the meniscus sits where the bore radius is r = 2 gamma |cos theta| / p: larger tension, wider bore, higher up the cone. The pressure is set so that with no voltage the meniscus rests at the 20 um mark; the pressure that would bring it back to the mark is p = 2 gamma |cos theta| / r_mark."
+  },
+
+  "rope": {
+    "L_m": 4.0, "mu_kg_per_m": 0.2, "eta": 0.03,
+    "source": "CHOSEN: a rope 4 m long weighing 0.2 kg per metre, tied to a wall; eta is a small damping (the wave loses about 3 % of its amplitude per radian of phase). The film's rope is a sketch with no numbers.",
+    "status": "CHOSEN",
+    "model": "Wave speed v = sqrt(T / mu). The hand at x = 0 moves as A cos(w t); the wall at x = L holds the rope still. Steady state: y(x, t) = Re[A sin(k (L - x)) / sin(k L) e^(i w t)], k = (w / v)(1 - i eta / 2). It is the sum of a wave going out and a wave coming back with its sign flipped at the wall. The rope stands in places (still points) at x = L - m lambda / 2; the swing is largest when L is a whole number of half waves: f_m = m v / (2 L)."
+  }
+}

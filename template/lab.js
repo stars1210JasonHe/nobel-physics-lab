@@ -79,7 +79,7 @@ export function startLab(dev) {
   const ui = {};
   const changed = () => { for (const c of dev.controls) if (c.type === "select") fillSelect(c); refreshUI(); updateReads(); run?.onState?.(state); };
   function fillSelect(c) {
-    const el = ui[c.id], opts = c.options(state);
+    const el = ui[c.id], opts = typeof c.options === "function" ? c.options(state) : c.options;
     if (!opts.some((o) => o.v === state[c.id])) state[c.id] = opts[0].v;
     const key = opts.map((o) => o.v).join("|");
     if (el.dataset.key !== key) { el.innerHTML = ""; for (const o of opts) { const op = document.createElement("option"); op.value = o.v; op.textContent = tr(o.label); el.appendChild(op); } el.dataset.key = key; }

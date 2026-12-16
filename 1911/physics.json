@@ -1,0 +1,127 @@
+{
+  "_note": "Numbers the 1911 lab computes from. Each carries its source and a status. verify_lab.py recomputes every derived value from these and fails on a mismatch. Status words: 'checked (page image)' = read on the page image of the printed source by the fact-checker for the film or its blog; 'TEXT' = read in the full text of a web page (no page image); 'modern' = a present-day value, not a historical one; 'computed' = derived here from other entries; UNVERIFIED = not in a checked document (read by the lab's author alone, or recalled), for the fact-checker.",
+
+  "constants": {
+    "h_J_s": 6.62607015e-34, "c_m_per_s": 299792458, "k_J_per_K": 1.380649e-23,
+    "source": "SI (2019 redefinition, SI Brochure 9th edition, BIPM): the Planck constant h, the speed of light c and the Boltzmann constant k are fixed exact values.",
+    "status": "modern, exact",
+    "b_m_K_nist": 2.897771955e-3,
+    "b_source": "NIST, CODATA 2018 'Wien wavelength displacement law constant' b = 2.897 771 955... x 10^-3 m K, uncertainty column 'exact'. Read on the NIST page in the film's physics check (2026-10-24) and quoted in the blog.",
+    "sigma_W_m2_K4_nist": 5.670374419e-8,
+    "sigma_source": "NIST, CODATA 2018 Stefan-Boltzmann constant 5.670 374 419... x 10^-8 W m^-2 K^-4 (exact, derived from h, c, k). Read on the NIST page in the film's physics check (2026-10-24).",
+    "c2_um_K_printed": 14388,
+    "c2_source": "the blog: 'Today's c2 is 14,388' (micrometre kelvins). Here c2 = h c / k is computed from the three exact constants.",
+    "x_peak_wavelength": 4.96511,
+    "x_peak_frequency": 2.821439,
+    "x_source": "computed: the peak of Planck's curve per wavelength solves x = 5 (1 - e^-x), per frequency x = 3 (1 - e^-x), x = h c / (lambda k T). Printed to these digits in the film's physics check (x = 4.96511) and blog check (2.821439)."
+  },
+
+  "visible_band_um": {
+    "band": [0.38, 0.75], "alt_band": [0.40, 0.70],
+    "source": "a convention, not a measurement: the band the episode's numbers use. With 0.38-0.75 um a 3000 K black body puts 10.9 % of its energy in the visible (the blog's 'about a tenth'); with 0.40-0.70 um 8.1 %. Both printed in the blog's own recompute, checked in the physics check of the blog (2026-12-07).",
+    "status": "convention",
+    "share_3000K_printed": 0.109, "share_3000K_alt_printed": 0.081, "share_5772K_printed": 0.438
+  },
+
+  "filament": {
+    "T_K": 3000, "peak_um_printed": 0.966,
+    "source": "the film (C22) and the blog: 'A filament at 3000 kelvin peaks at around one micrometer, in the infrared; only about a tenth of the energy it gives off falls in visible light.' 0.966 um is the physics check's value (2026-12-07).",
+    "status": "computed (a black body at 3000 K; a real tungsten filament is not black)"
+  },
+
+  "doubling": {
+    "peak_height_per_wavelength": 32, "peak_height_per_frequency": 8, "area": 16,
+    "source": "the blog, section 4g: when the temperature doubles 'the area under the curve must become sixteen times larger ... the height of the peak must become thirty-two times larger'; per frequency 8 (physics check of the blog, 2026-12-07).",
+    "status": "computed"
+  },
+
+  "wien_vs_planck": {
+    "ratio_at_peak_printed": 0.993, "ratio_x1_printed": 0.632, "ratio_x05_printed": 0.393,
+    "source": "the film's physics check (2026-10-24, table in section 2.3) and the blog: 'At the peak, Wien's is only seven thousandths below Planck's ... when wavelength times temperature reaches 14,388 micrometer kelvins, Wien's formula gives only 63 percent of Planck's; at twice that, less than 40 percent.' Wien / Planck = 1 - e^-x.",
+    "status": "computed"
+  },
+
+  "lummer_pringsheim_1899": {
+    "source": "O. Lummer and E. Pringsheim, Verhandlungen der Deutschen Physikalischen Gesellschaft 1 (1899), the paper of 3 February 1899 (from p.23): p.35 (the constants from the displacement law) and p.36, Tabelle II (the constants worked out with Wien's formula from each 'isochromatic' line of series I).",
+    "lambda_um": [1.21, 1.96, 2.20, 3.68, 4.96],
+    "c_um_K": [13510, 13810, 14240, 14800, 16510],
+    "C_e11": [1067, 1219, 1449, 1771, 2261],
+    "status": "1.21, 4.96, 13510, 16510, 1067 and 2261: checked (page image, blog fact check 2026-12-07). The middle three columns (1.96, 2.20, 3.68; 13810, 14240, 14800; 1219, 1449, 1771) checked cell by cell (page image p.36, fact-check 2026-12-16).",
+    "c_from_displacement": 14395,
+    "c_from_displacement_source": "p.35: lambda_m T = A, alpha = 5, 'c = 5A = 14395', in micrometre kelvins (checked, page image, 2026-12-07).",
+    "row_label_note": "the third row is printed as 'C.10^-11': 1067 means C = 1067 x 10^11."
+  },
+
+  "mirror_box": {
+    "start_side_m": 1.0,
+    "start_side_source": "DRAWN choice: the film's cube of one cubic metre (C68, 'energy density is how much light energy one cubic meter holds'). The laws do not depend on it.",
+    "examples": { "eighth": { "volume": 0.125, "T_factor": 2.0, "lambda_factor": 0.5 }, "half": { "volume": 0.5, "T_factor": 1.260, "lambda_factor": 0.794 } },
+    "examples_source": "the blog, section 4f ('squeeze the box to one eighth of its volume ... the temperature doubles, and every wave is halved') and the physics check (half the volume: T x 1.260, wavelength x 0.794).",
+    "pressure_fraction": 0.3333333333333333,
+    "pressure_source": "the blog, section 4a: 'the pressure of light is one third of its energy density' (Maxwell for a beam head on: p = u; light running every way: u/3). Boltzmann, Wiedemann's Annalen 22 (1884) pp.291-294 (cited in the physics check of the blog).",
+    "gas_gamma": 1.6666666666666667,
+    "gas_source": "a one-atom ideal gas, c_p / c_v = 5/3 (modern textbook value). The physics check: the same halving of the volume heats such a gas by 1.587.",
+    "gas_status": "modern",
+    "standing_half_waves_drawn": 5,
+    "model": "light in a sealed box of perfect mirrors, squeezed slowly: dU = -p dV with U = a T^4 V and p = u / 3 gives V T^3 = constant, so side x temperature is constant; every wavelength shrinks with the side, so lambda T is constant. a = 4 sigma / c. Gas instead of light: V T^(3/2) = constant."
+  },
+
+  "moving_mirror": {
+    "wien_1894": {
+      "formula": "lambda_1 = (c + 2 v cos(alpha)) / c * lambda_0",
+      "source": "W. Wien, 'Temperatur und Entropie der Strahlung', Annalen der Physik und Chemie (new series) 52 (1894) pp.132-165, p.152: the wavelength after one reflection off a mirror moving with speed v, alpha the angle between the ray and the mirror's normal.",
+      "status": "checked (page image; the film's derivation check 2026-11-17 and the blog's physics check 2026-12-07)",
+      "sign": "INFERRED: the page gives v no direction; with the plus sign the wavelength gets longer for v > 0, so v > 0 is a mirror moving away. A mirror moving toward the light takes v < 0 (blog physics check, P1)."
+    },
+    "lecture": "Wien, Nobel lecture 'On the laws of thermal radiation' (11 December 1911), official English translation, nobelprize.org: for a source, the wavelength is 'displaced ... in the ratio, its velocity : the velocity of light'; 'This is also the case when a ray is reflected by a moving mirror, except that the change is twice as great.' Status TEXT.",
+    "example_beta": 0.01, "example_mirror_freq_exact": 1.0202, "example_mirror_freq_first_order": 1.0200, "example_source_freq": 1.0101,
+    "example_source": "the blog, section 4d ('A mirror approaching at one percent of the speed of light raises the frequency of the reflected light by about two percent; a source at the same speed raises it by only one percent'); 1.0202 and 1.0101 as printed in the physics check of the blog (2026-12-07).",
+    "model": "exact reflection off a plane mirror moving along its normal at speed beta c toward the light, angle of incidence alpha: frequency x (1 + 2 beta cos(alpha) + beta^2) / (1 - beta^2), the reflected ray leaves at cos(alpha') = ((1 + beta^2) cos(alpha) + 2 beta) / (1 + 2 beta cos(alpha) + beta^2). Derived in verify_lab.py by Lorentz transformation into the mirror's frame and back (modern; Wien's 1894 formula is its first order). A source moving toward the observer: wavelength x (1 - beta) (the lecture's first-order statement)."
+  },
+
+  "sun": {
+    "source": "Wien, Nobel lecture (11 December 1911), official English translation, nobelprize.org: the maximum of the solar spectrum lies at '0.532 [um] according to Very, and 0.433 [um] according to Abbot and Fowle. Depending on the figure used, the temperature of the sun works out at 5,530 deg and 6,790 deg.'",
+    "status": "TEXT (the lecture's web full text; quoted in the film's physics check 2026-10-24 and the blog)",
+    "peaks_um": { "Very": 0.532, "Abbot_Fowle": 0.433 },
+    "T_K_printed": { "Very": 5530, "Abbot_Fowle": 6790 },
+    "implied_b_um_K": 2940,
+    "implied_b_source": "computed: 5530 x 0.532 = 2942, 6790 x 0.433 = 2940; the blog: 'the constant he used was about 2940 micrometer kelvins, one and a half percent above today's'.",
+    "T_today_printed": { "Very": 5447, "Abbot_Fowle": 6693 },
+    "T_today_source": "the blog: '2898 divided by 0.532 is 5447 kelvin; divided by 0.433, it is 6693 kelvin' (with the rounded 2898).",
+    "iau_2015_Teff_K": 5772,
+    "iau_status": "UNVERIFIED: IAU 2015 nominal solar effective temperature; marked RECALLED in the film's physics note, stated in the blog without a resolution number.",
+    "peak_5772_nm_printed": 502, "peak_5772_per_frequency_nm_printed": 883,
+    "peak_note": "the physics check of the blog (2026-12-07): 14387.77 / 2.821439 / 5772 = 883.5 nm per frequency; per wavelength 502 nm."
+  },
+
+  "rubens_kurlbaum_1900": {
+    "source": "H. Rubens and F. Kurlbaum, 'Ueber die Emission langwelliger Waermestrahlen durch den schwarzen Koerper bei verschiedenen Temperaturen', Sitzungsberichte der Koeniglich Preussischen Akademie der Wissenschaften zu Berlin 1900, pp.929-941 (presented 25 October 1900). Apparatus pp.933-934; p.941 'Tabelle II. Reststrahlen von Steinsalz, lambda = 51.2 mu'.",
+    "lambda_um": 51.2,
+    "abs_offset_K": 273,
+    "abs_offset_source": "the table's own column 'Absolute Temperatur T': -188 -> 85, +20 -> 293, +1000 -> 1273.",
+    "columns": ["t_C", "measured", "Wien", "Planck"],
+    "rows": [
+      [-273, null, -121.5, -23.8],
+      [-188, -20.6, -107.5, -21.9],
+      [-80, -11.8, -48.0, -12.0],
+      [20, 0, 0, 0],
+      [250, 31.0, 63.5, 30.4],
+      [500, 64.5, 96, 63.8],
+      [750, 98.1, 118, 97.2],
+      [1000, 132, 132, 132],
+      [1250, 164.5, 141, 166],
+      [1500, 196.8, 147.5, 200]
+    ],
+    "wien_at_infinity": 194,
+    "rows_checked": [-188, 20, 1000, 1500],
+    "status": "rows -188, +20, +1000, +1500 and the heading 51.2 mu: checked (page image, fact check 2026-10-24 and 2026-12-07). Rows -273, -80, +250, +500, +750, +1250 and the Wien value 194 at infinite temperature: checked cell by cell (page image p.941, fact-check 2026-12-16); Wien's limit recomputes to 194.45. The table also has columns for the formulas of Thiesen, Rayleigh and Lummer-Jahnke; not used here.",
+    "coincidence": { "zero_at_C": 20, "match_at_C": 1000, "match_value": 132 },
+    "coincidence_source": "p.941: every formula column is 0 at +20 deg and +132 at +1000 deg, 'unter Annahme der hier gewaehlten Coincidenzpunkte' (checked, page image, 2026-12-07).",
+    "fifth_quote": "p.941: 'Bei der Temperatur der fluessigen Luft betraegt der beobachtete Ausschlag nur etwa ein Fuenftel des berechneten.' (checked, page image)",
+    "text_1474": "p.941: the deflection observed at 1474 deg, 194 mm, already reaches the limit Wien's formula gives for infinitely high temperature with these coincidence points. Checked (page image p.941, fact-check 2026-12-16): 'bei 1474° beobachtete Ausschlag von 194mm'.",
+    "apparatus": "pp.933-934: the black body K faces a water-cooled double diaphragm D1; a second diaphragm D2; a shutter S; reflecting fluorite or rock-salt surfaces P; a front-silvered concave mirror M; the thermopile T, read with a galvanometer. Four reflecting surfaces were enough for fluorite, not for rock salt (the number used for rock salt is on p.935, not read). Checked, page image (2026-11-14).",
+    "blog_ratios": { "minus188_wien_over_planck": 4.863, "plus1500_wien_over_planck": 0.740, "match_500_minus188": 3.16 },
+    "blog_ratios_source": "the blog, 'The liquid air row': computed with the two formulas, zero at 20 deg and matched at 1000 deg; control matched at 500 deg.",
+    "model": "thermopile deflection = k (E(T) - E(293 K)) at lambda = 51.2 um, with E per wavelength by Wien, exp(-c2 / (lambda T)), or by Planck, 1 / (exp(c2 / (lambda T)) - 1); k fixed so that the formula equals the measured deflection at the matching row (the paper: 132 at +1000 deg). c2 = h c / k today's value; the paper's own constant is not used."
+  }
+}

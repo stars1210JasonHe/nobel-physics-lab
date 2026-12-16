@@ -1,0 +1,172 @@
+{
+  "_note": "Numbers the 1907 lab computes from. Each carries its source and a status. verify_lab.py recomputes every derived value from these and fails on a mismatch. Status words: 'checked (page image)' = read on the page image of the printed source in the film's source check; 'TEXT' = read in a transcription or OCR text layer (Wikisource, Project Gutenberg, a PDF text layer), the page image not read for this lab: treat as UNVERIFIED; 'modern value' = today's constant; 'UNVERIFIED' = not traced to a checked document, for the fact-checker.",
+
+  "constants": {
+    "c_m_per_s": 299792458,
+    "c_source": "SI: the metre is the path travelled by light in vacuum in 1/299 792 458 s (17th CGPM 1983, Resolution 1), so c = 299 792 458 m/s exactly.",
+    "c_status": "checked (the resolution text on the BIPM site, in the film's source check)",
+    "au_m": 149597870700,
+    "au_source": "IAU 2012 Resolution B2 (astronomical unit).",
+    "sidereal_year_d": 365.256363,
+    "sidereal_year_source": "sidereal year, modern value.",
+    "orbit_status": "modern value; used only for the Earth's mean orbital speed 2 pi AU / sidereal year = 29.78 km/s",
+    "inch_m": 0.0254,
+    "foot_m": 0.3048,
+    "mile_m": 1609.344,
+    "arcsec_per_rad": 206264.806,
+    "units_source": "international inch, foot and mile (1959 definitions); arc seconds in a radian = 180 x 3600 / pi"
+  },
+
+  "mm1887": {
+    "source": "A. A. Michelson and E. W. Morley, 'On the Relative Motion of the Earth and the Luminiferous Ether', American Journal of Science (3) 34 (1887) pp.333-345.",
+    "arm_m": 11,
+    "arm_waves": 2e7,
+    "beta2": 1e-8,
+    "expected_fringe": 0.4,
+    "arm_source": "p.341: 'this displacement should be 2D v^2/V^2 = 2D x 10^-8. The distance D was about eleven meters, or 2x10^7 wave-lengths of yellow light; hence the displacement to be expected was 0.4 fringe.' So the paper's yellow light is 11 m / 2x10^7 = 550 nm.",
+    "arm_status": "checked (page image p.341, fact-check 2026-12-16): 0.4 fringe, 'about eleven meters', 2x10^7, 10^-8",
+    "fig6_note": "p.341 Fig. 6: the dotted curve is one-eighth of the theoretical displacement (checked, page image, fact-check 2026-12-16). The lab draws the expected curve at full size.",
+    "limit_fraction_certain": 20,
+    "limit_fraction_probable": 40,
+    "velocity_fraction_certain": 4,
+    "velocity_fraction_probable": 6,
+    "limit_source": "p.341: 'The actual displacement was certainly less than the twentieth part of this, and probably less than the fortieth part. But since the displacement is proportional to the square of the velocity, the relative velocity of the earth and the ether is probably less than one sixth the earth's orbital velocity, and certainly less than one-fourth.'",
+    "limit_status": "checked (page image p.341)",
+    "ten_times_1881": 10,
+    "ten_times_source": "p.337: 'increasing, by repeated reflection, the path of the light to about ten times its former value' (the 1881 apparatus).",
+    "ten_times_status": "checked (page image p.337)",
+    "slab": { "side_m": 1.5, "thick_m": 0.3, "float_outer_m": 1.5, "float_inner_m": 0.7, "float_thick_m": 0.25, "turn_minutes": 6, "marks": 16,
+      "source": "p.337: 'The stone a is about 1.5 meter square and 0.3 meter thick. It rests on an annular wooden float bb, 1.5 meter outside diameter, 0.7 meter inside diameter, and 0.25 meter thick. The float rests on mercury contained in the cast-iron trough cc'. p.339: 'Around the cast-iron trough were sixteen equidistant marks. The apparatus was revolved very slowly (one turn in six minutes)'.",
+      "status": "checked (page images p.337 and p.339, fact-check 2026-12-16): 1.5 m, 0.3 m, float sizes, sixteen marks, six minutes" },
+    "division_wavelength": 0.02,
+    "fringe_width_divisions": 50,
+    "division_source": "pp.339-340: 'The readings are divisions of the screw-heads. The width of the fringes varied from 40 to 60 divisions, the mean value being near 50, so that one division means 0.02 wave-length.'",
+    "division_status": "checked (page images pp.339-340, fact-check 2026-12-16): 0.02, 40-60 and 50",
+    "readings": {
+      "source": "pp.339-340, the two tables 'Noon Observations' and 'P. M. Observations': screw-head divisions at the sixteen marks (columns 16, 1, 2, ..., 16), each 'the mean of the six readings' of one day; the row 'Mean' (of the three days), 'Mean in w. l.' (x 0.02) and 'Final mean' (the first half of the turn averaged with the second half, nine values for marks 16, 1, ..., 8).",
+      "status": "checked cell by cell against the page image p.340 (fact-check 2026-12-16). The printed means agree with the day rows (verify_lab.py)",
+      "columns": ["16", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"],
+      "noon": {
+        "days": {
+          "July 8":  [44.7, 44.0, 43.5, 39.7, 35.2, 34.7, 34.3, 32.5, 28.2, 26.2, 23.8, 23.2, 20.3, 18.7, 17.5, 16.8, 13.7],
+          "July 9":  [57.4, 57.3, 58.2, 59.2, 58.7, 60.2, 60.8, 62.0, 61.5, 63.3, 65.8, 67.3, 69.7, 70.7, 73.0, 70.2, 72.2],
+          "July 11": [27.3, 23.5, 22.0, 19.3, 19.2, 19.3, 18.7, 18.8, 16.2, 14.3, 13.3, 12.8, 13.3, 12.3, 10.2, 7.3, 6.5]
+        },
+        "count_printed": 3,
+        "mean_printed": [43.1, 41.6, 41.2, 39.4, 37.7, 38.1, 37.9, 37.8, 35.3, 34.6, 34.3, 34.4, 34.4, 33.9, 33.6, 31.4, 30.8],
+        "mean_wl_printed": [0.862, 0.832, 0.824, 0.788, 0.754, 0.762, 0.758, 0.756, 0.706, 0.692, 0.686, 0.688, 0.688, 0.678, 0.672, 0.628, 0.616],
+        "final_mean_printed": [0.784, 0.762, 0.755, 0.738, 0.721, 0.720, 0.715, 0.692, 0.661]
+      },
+      "evening": {
+        "days": {
+          "July 8":  [61.2, 63.3, 63.3, 68.2, 67.7, 69.3, 70.3, 69.8, 69.0, 71.3, 71.3, 70.5, 71.2, 71.2, 70.5, 72.5, 75.7],
+          "July 9":  [26.0, 26.0, 28.2, 29.2, 31.5, 32.0, 31.3, 31.7, 33.0, 35.8, 36.5, 37.3, 38.8, 41.0, 42.7, 43.7, 44.0],
+          "July 12": [66.8, 66.5, 66.0, 64.3, 62.2, 61.0, 61.3, 59.7, 58.2, 55.7, 53.7, 54.7, 55.0, 58.2, 58.5, 57.0, 56.0]
+        },
+        "count_printed": 3,
+        "mean_printed": [51.3, 51.9, 52.5, 53.9, 53.8, 54.1, 54.3, 53.7, 53.4, 54.3, 53.8, 54.2, 55.0, 56.8, 57.2, 57.7, 58.6],
+        "mean_wl_printed": [1.026, 1.038, 1.050, 1.078, 1.076, 1.082, 1.086, 1.074, 1.068, 1.086, 1.076, 1.084, 1.100, 1.136, 1.144, 1.154, 1.172],
+        "final_mean_printed": [1.047, 1.062, 1.063, 1.081, 1.088, 1.109, 1.115, 1.114, 1.120]
+      },
+      "small_text": "p.340: 'if there is any displacement due to the relative motion of the earth and the luminiferous ether, this cannot be much greater than 0.01 of the distance between the fringes.'"
+    },
+    "model": "Ether at rest, wind speed v along +x, light speed c in the ether. An arm of length L at angle phi to the wind: the round trip takes t = 2 sqrt(x^2 v^2 + (c^2 - v^2) L^2) / (c^2 - v^2), x = L cos(phi) (solving c t1 = |(x + v t1, y)| out and c t2 = |(x - v t2, y)| back). The two arms are at phi = theta and theta + 90 deg (theta = how far the slab has turned); the fringes move by c (t1 - t2) / lambda, counted from theta = 0. To second order the shift from theta = 0 is (L beta^2 / lambda)(1 - cos 2 theta), 2 L beta^2 / lambda at a quarter turn. With the FitzGerald-Lorentz shrink the arm's length along the wind is multiplied by sqrt(1 - beta^2): every round trip then takes 2L / (c sqrt(1 - beta^2)) and nothing moves. lambda = the paper's yellow, 550 nm. The 1881 arm is taken as one tenth of 11 m (p.337: the 1887 path is 'about ten times its former value'). Their readings are drawn as each 'Final mean' minus the straight line through its first and last value (marks 16 and 8 are half a turn apart, where a half-turn effect repeats), so only a slow drift is removed. The phase of the expected curve (where its peak falls among the marks) is DRAWN: it depends on the hour and the season."
+  },
+
+  "cadmium_1895": {
+    "source": "Comptes rendus des seances de la deuxieme Conference generale des poids et mesures (1895), p.27: the definitive results of A. A. Michelson's memoir (Travaux et Memoires du Bureau international, vol. 11), measured at Breteuil in 1892-1893 with J.-R. Benoit: 'l'unite fondamentale du systeme metrique est representee par les nombres suivants de longueurs d'onde des trois radiations du cadmium, dans l'air a 15,0 C et sous la pression de 760 mm: Radiations rouges 1 m = 1553163,5 lambda R; vertes 1966249,7 lambda V; bleues 2083372,1 lambda B'; reciprocals 'en moyenne des trois determinations': lambda R = 0,64384722 micron, lambda V = 0,50858240, lambda B = 0,47999107; 'L'ecart maximum des trois valeurs obtenues a ete de 1,6 longueur d'onde, quantite correspondant presque exactement a 1 micron sur le metre.'",
+    "waves_per_m": { "red": 1553163.5, "green": 1966249.7, "blue": 2083372.1 },
+    "lambda_um_printed": { "red": 0.64384722, "green": 0.50858240, "blue": 0.47999107 },
+    "determinations": 3,
+    "max_spread_waves": 1.6,
+    "spread_text": "presque exactement 1 micron sur le metre",
+    "T_C": 15.0,
+    "p_mmHg": 760,
+    "footnote": "p.27 note (1): 15.0 deg on the hard-glass mercury thermometer is 14.93 deg on the normal (hydrogen) scale; reducing to 15.0 deg normal would change the numbers by 0.2 to 0.3 wave-length.",
+    "status": "red 1553163,5, the 1.6 wave-lengths and 'about 1 micron': checked (page image p.27). Green and blue counts: checked (read on the same page in the film's source check). The three printed wavelengths 0,64384722 / 0,50858240 / 0,47999107: checked (page image, fact-check 2026-12-16), and each is the reciprocal of its count to the last printed digit (verify_lab.py)",
+    "simple_source": "A. A. Michelson, Comptes rendus 116 (1893) p.791: the red line of cadmium '(lambda = 0,6439) est presque ideallement simple'.",
+    "simple_status": "checked (page image p.791)"
+  },
+
+  "yellow_1887": {
+    "lambda_nm": 550,
+    "source": "computed from the 1887 paper p.341: 11 m = 2x10^7 wave-lengths of 'yellow light' -> 550 nm. Not a spectral line; the paper's round number.",
+    "status": "computed from mm1887.arm_m and arm_waves"
+  },
+
+  "light_1879": {
+    "source": "A. A. Michelson, 'Experimental Determination of the Velocity of Light', Astronomical Papers of the American Ephemeris 1, part 3 (1880) pp.109-145.",
+    "tape_ft": [1985.13, 1985.17, 1984.93, 1985.09, 1985.09],
+    "tape_count_printed": 5,
+    "tape_mean_printed_ft": 1985.082,
+    "tape_corrections_ft": { "cap_of_pier_to_mirror": 0.70, "stretch_of_tape": 0.33, "length_of_tape": 0.12 },
+    "distance_printed_ft": 1986.23,
+    "twice_distance_printed_ft": 3972.46,
+    "distance_source": "section 'Measurement of the Distance between the Mirrors': five measurements between the caps of the piers, 'Mean = 1985.082 feet', +.70 cap of pier to revolving mirror, +.33 stretch of tape, +.12 length of tape, '1986.23. True distance between mirrors'. Section 'The Formulae': 'D = twice the distance between the mirrors', 'D = 3972.46 feet'.",
+    "distance_status": "checked (page image p.128, fact-check 2026-12-16)",
+    "formula": "(1) tan phi = d'/r; (2) V = 2592000'' x D x n / phi''; d' = d x T x sec(alpha), log sec(alpha) = .00008 (tan alpha = 0.02). phi = angle of deflection, d' = corrected displacement, r = radius of measurement, D = twice the distance between the mirrors, n = turns per second, T = value of one turn of the screw.",
+    "formula_status": "checked (page images pp.132-133, fact-check 2026-12-16). 2592000'' = two whole turns in seconds of arc: the reflected light turns through twice the mirror's angle (pp.249-262 of the report's text: 'through twice the angular distance described by the mirror')",
+    "log_sec_alpha": 0.00008,
+    "log_sec_alpha_last12": 0.00005,
+    "alpha_source": "p.133: 'tan alpha = 0.02 in all but the last twelve observations, in which it was 0.015'. The last twelve are June 30, July 1 and July 2, four each, so the July 2 rows take log sec alpha = .00005 (checked, page image, fact-check 2026-12-16)",
+    "rows": {
+      "source": "the table of the 100 observations (columns: date, distinctness, temperature F, position of deflected image, position of slit, displacement d in turns of the screw, difference between greatest and least, B, Cor., n, r in feet, T in mm per turn, V in km/s).",
+      "status": "checked cell by cell (page images p.137 for June 20, p.138 for July 2, fact-check 2026-12-16). One row carries a misprint of the book itself (see misprint)",
+      "list": [
+        { "id": "jun20am", "date": "June 20", "time": "A.M.", "image": 112.93, "slit": 0.265, "d": 112.66, "n": 257.61, "r_ft": 28.172, "T": 0.99614, "V": 299870 },
+        { "id": "jun20pm", "date": "June 20", "time": "P.M.", "image": 133.49, "slit": 0.265, "d": 133.22, "n": 257.39, "r_ft": 33.345, "T": 0.99627, "V": 299850 },
+        { "id": "jul02_193", "date": "July 2", "time": "P.M.", "image": 99.85, "slit": 0.400, "d": 99.45, "n": 192.95, "r_ft": 33.205, "T": 0.99606, "V": 299950, "log_sec_alpha": 0.00005 },
+        { "id": "jul02_129", "date": "July 2", "time": "P.M.", "image": 66.74, "slit": 0.400, "d": 66.34, "n": 128.63, "r_ft": 33.205, "T": 0.99586, "V": 299800, "log_sec_alpha": 0.00005 },
+        { "id": "jul02_96", "date": "July 2", "time": "P.M.", "image": 50.16, "slit": 0.400, "d": 47.96, "n": 96.48, "r_ft": 33.205, "T": 0.99580, "V": 299810, "log_sec_alpha": 0.00005, "d_used": 49.76, "misprint": "the page image p.138 prints 50.16, 0.400 and 47.96: a misprint in the book. Formula (2) with 49.76 gives V 299786, with 47.96 V 311037; the printed V is 299810, so Michelson computed from 49.76 and the lab uses it (fact-check 2026-12-16)" },
+        { "id": "jul02_64", "date": "July 2", "time": "P.M.", "image": 33.57, "slit": 0.400, "d": 33.17, "n": 64.32, "r_ft": 33.205, "T": 0.99574, "V": 299870, "log_sec_alpha": 0.00005 }
+      ]
+    },
+    "speeds_text": "the groupings table: speed of rotation 192 (7 sets), 128 (1), 96 (1), 64 (1); the rest near 257 turns a second",
+    "abstract_deflection_mm": 133,
+    "foucault_times": 200,
+    "abstract_source": "A. A. Michelson, American Journal of Science (3) 18 (1879) p.392: 'The deflection exceeded 133 millimeters, being about 200 times as great as that obtained by Foucault.'",
+    "abstract_status": "checked (page image p.392)",
+    "final_km_s": 299940,
+    "vacuum_km_s": 299944,
+    "vacuum_pm_km_s": 51,
+    "final_source": "Astronomical Papers 1, p.141: 'Velocity of light in vacuo 299944 +- 51. The final value of the velocity of light from these experiments is then 299940 kilometers per second'.",
+    "final_status": "checked (page image p.141)",
+    "model": "One flash: the light leaves the turning mirror R, runs 2 x 1986.23 ft = 1210.8 m to the far mirror and back, taking t = 2D/c (today's c; light in air is 0.03 % slower, left out). Meanwhile R turns through theta = 360 deg x n x t; the returning light is sent back turned by 2 theta, and lands d' = r tan(2 theta) from the slit, r the radius of measurement. The page draws the distances shortened and the angle exaggerated."
+  },
+
+  "betelgeuse_1921": {
+    "source": "A. A. Michelson and F. G. Pease, 'Measurement of the Diameter of alpha Orionis with the Interferometer', Astrophysical Journal 53 (1921) pp.249-259.",
+    "date": "1920-12-13",
+    "vanish_in": 121,
+    "theta_arcsec": 0.047,
+    "theta_within_percent": 10,
+    "diameter_miles": 240e6,
+    "abstract": "p.249: 'On December 13, 1920, with very good seeing, no fringes could be found when the separation of the pencils was 121 inches, although tests on other stars showed the instrument to be in perfect adjustment. This separation for minimum visibility gives the angular diameter as 0''.047 within 10 per cent ... the linear diameter comes out 240x10^6 miles.' p.259: 'or slightly less than that of the orbit of Mars'.",
+    "status": "checked (page images pp.249 and 259, fact-check 2026-12-16)",
+    "parallax_arcsec": 0.018,
+    "parallax_source": "the paper's own parallax 0''.018, i.e. 55.6 pc (checked, page image, fact-check 2026-12-16)",
+    "min_separation_in": 45,
+    "min_separation_source": "p.259: the outer mirrors cannot be brought closer than 45 inches (checked, page image, fact-check 2026-12-16)",
+    "limb_darkening_percent": 17,
+    "limb_darkening_source": "p.259: allowing for darkening toward the limb, the diameter would be about 17 per cent larger (checked, page image, fact-check 2026-12-16); the lab leaves limb darkening out",
+    "beam_ft": 20,
+    "beam_source": "the interferometer's 20-foot beam across the top of the 100-inch telescope (plate IV of the paper, described in the film's source check)",
+    "beam_status": "checked (page image p.259, '20-foot beam', fact-check 2026-12-16)",
+    "lambda_eff_nm": 575,
+    "lambda_status": "checked (page image p.259: 'effective wave-length ... lambda 5750', fact-check 2026-12-16). With it, a uniform disc gives 0.0471'' at 121 in (verify_lab.py)",
+    "uniform_disc_first_zero_x": 3.8317,
+    "disc_source": "a uniform disc of angular diameter theta seen by two mirrors B apart gives fringe visibility |2 J1(x) / x|, x = pi B theta / lambda; the first zero of J1 is x = 3.8317, so the fringes vanish at B = 1.2197 lambda / theta. p.259 prints alpha = 1.22 lambda / b (checked, page image, fact-check 2026-12-16); limb darkening is left out",
+    "mars_orbit_semimajor_au": 1.5237,
+    "mars_source": "Mars' mean distance from the Sun 1.5237 AU, modern value",
+    "mars_status": "modern value, UNVERIFIED (from memory of the NASA Mars fact sheet)",
+    "coin_m": 0.025,
+    "coin_source": "a coin 2.5 cm across: a chosen example, as in the film",
+    "model": "Visibility V = |2 J1(x) / x|, x = pi B theta / lambda, lambda = 575 nm (p.259). The distance is the paper's parallax 0''.018 (55.6 pc); a star of angle theta at that distance is theta x 55.6 pc across. The beam, mirrors, telescope and star are drawn; the fringe spacing in the eyepiece is set by the inner mirrors and is drawn."
+  },
+
+  "young": {
+    "source": "Thomas Young, A Course of Lectures on Natural Philosophy and the Mechanical Arts (1807): light through two very small holes or two narrow slits gives bright and dark bands. No number of Young's is used here.",
+    "status": "the film's wording, fact-checked; no historical number on the page",
+    "model": "Two narrow slits d apart, a screen L away, light of wavelength lambda: brightness on the screen I = 4 I0 cos^2(pi d y / (lambda sqrt(L^2 + y^2))) (two equal waves, the path difference d sin(angle)); bands lambda L / d apart near the middle (small angles). Slit width not modelled (no single-slit envelope). Covering one slit: one wave, an even patch (drawn). The ripples on the floor and the screen's bands are DRAWN with a scaled geometry: drawn gap and drawn distance grow with the sliders but not in proportion, and the drawn wavelength is set so that the angle between bands is 110 x lambda / d, about 110 times the real angle (otherwise the bands would be too close to see). The readouts use the real d, L and lambda."
+  }
+}
