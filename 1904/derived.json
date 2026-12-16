@@ -1,0 +1,20 @@
+{
+ "globe_L": 1.83647,
+ "reduction_recomputed": 0.99912,
+ "factor_air": 1.0050361222343593,
+ "rho_air_model": 1.2574,
+ "rho_measured": {
+  "nitric_oxide": 1.25171,
+  "nitrous_oxide": 1.25111,
+  "ammonium_nitrite_red_heat": 1.25094,
+  "urea": 1.25083,
+  "ammonium_nitrite_cold": 1.25094,
+  "hot_copper_1892": 1.25725,
+  "hot_iron_1893": 1.25709,
+  "ferrous_hydrate_1894": 1.2572
+ },
+ "m_chem_std_g": 2.29761,
+ "gap_std_mg": 11.57,
+ "x_from_rayleigh_densities": 0.01144,
+ "residue_mL": 21.71
+}

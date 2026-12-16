@@ -1,0 +1,25 @@
+{
+  "_note": "Numbers the 1904 lab computes from. Each carries its source. verify_lab.py recomputes every derived value from these and fails on a mismatch.",
+  "standard": { "T_K": 273.15, "p_mmHg": 760.0, "source": "Rayleigh, 'On the Densities of the Principal Gases', Proc. R. Soc. 53 (1893) p.134, reprinted in Scientific Papers vol. 4, art. 201, pp.50-51: reduce 'to 760 mm. of mercury pressure at 0°, but also to the value of gravity at Paris'. Standard = gas at 0 °C, 760 mm of mercury at 0 °C, Paris gravity. (Read in the reprint's text layer, not in Proc. R. Soc. 53 itself.)" },
+  "density_g_per_L": { "chemical": 1.2511, "atmospheric": 1.2572, "source": "Phil. Trans. A 186 (1895) p.189: 'the weight per litre under standard conditions of chemical nitrogen 1·2511, that of atmospheric nitrogen being 1·2572'. 1.2511 is computed there from the globe weights by the rule in 'reduction'; 1.2572 is carried over from Proc. R. Soc. 53 (1893) p.134, not measured in this paper." },
+  "globe_weights_g": {
+    "source": "Phil. Trans. A 186 (1895): p.187 table (nitric oxide, nitrous oxide, ammonium nitrite; the three atmospheric weights with their years) and p.189 (all five chemical results and their mean). Weights of the gas filling Rayleigh's globe AS WEIGHED: not corrected, not reduced to standard conditions (see 'reduction').",
+    "chemical": { "nitric_oxide": 2.3001, "nitrous_oxide": 2.2990, "ammonium_nitrite_red_heat": 2.2987, "urea": 2.2985, "ammonium_nitrite_cold": 2.2987 },
+    "chemical_mean_printed": 2.2990,
+    "chemical_count_printed": 5,
+    "atmospheric": { "hot_copper_1892": 2.3103, "hot_iron_1893": 2.3100, "ferrous_hydrate_1894": 2.3102 }
+  },
+  "reduction": {
+    "shrinkage_g": 0.0006, "ratio_weight_g": 2.3108, "ratio_density_g_per_L": 1.2572,
+    "source": "Phil. Trans. A 186 p.189: the weights 'are subject to a correction (additive) of ·0006 for the shrinkage of the globe when exhausted. If they are then multiplied in the ratio of 2·3108 : 1·2572, they will express the weights of the gas in grams per litre.' So density at standard = (weight + 0.0006) x 1.2572 / 2.3108; 2.3108 = 2.3102 (atmospheric mean) + 0.0006."
+  },
+  "pressure_reduction_1893": {
+    "factor": 0.99914,
+    "source": "Scientific Papers vol. 4, art. 201, pp.50-51 (text layer): the 1893 globe pressures were 762.511 mm of mercury at 14.85 °C under the gravity at latitude 51° 47'; reducing to 760 mm at 0 °C and Paris gravity multiplies by 0.99914 (recomputed here: 760/762.511 x (1 + 0.000181 x 14.85) x g_Paris/g_lab = 0.99913).",
+    "use": "INFERRED: the 1895 weights are converted with the 1893 ratio, so they are taken to be weighed under the same conditions. The globe's volume is then 0.99914 x 2.3108 / 1.2572 L. Without this factor the volume would be 0.09 % larger; it only changes the grams shown, not the densities or the differences."
+  },
+  "ammonia": { "gap_text": "about one-half per cent", "source": "Rayleigh, Proc. R. Soc. 55 (1894) p.340: when the air was replaced by oxygen, 'the whole, instead of only about one-seventh part of the nitrogen is derived from ammonia, and the discrepancy was found to be exalted to about one-half per cent.' No globe weight is printed for it." },
+  "molar_mass_g_per_mol": { "N2": 28.0134, "Ar": 39.948, "source": "IUPAC standard atomic weights (N 14.0067, Ar 39.948)" },
+  "argon_in_atmospheric_nitrogen": { "x": 0.011821, "source": "today's dry air by volume: N2 78.084 %, Ar 0.934 % -> 0.934 / (78.084 + 0.934) = 1.1821 %. Rayleigh's two densities (1.2511, 1.2572 g/L) imply 1.14 % (computed in verify_lab.py)." },
+  "model": "m(T, p) = rho_chem x V x (p / 760 mmHg) x (273.15 K / T) x (1 + x (M_Ar / M_N2 - 1)); rho_chem = 1.2511 g/L, V = 0.99914 x 2.3108 / 1.2572 L; x = 0 for nitrogen from compounds, 0.011821 for nitrogen from air. Ideal-gas scaling with T and p; the glass is taken not to expand with temperature."
+}
