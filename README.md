@@ -14,7 +14,7 @@ change the source, the pressure, the voltage, turn the view with a finger or the
 | folder | contents |
 |---|---|
 | `template/` | the shared stage: click-to-start, one apparatus running at a time per page, touch and mouse orbit, phone layout, `?lang=zh` / `?lang=en` labels |
-| `1901/` … `1912/` | one folder per prize year, one sub-folder per apparatus |
+| `1901/` … `1913/` | one folder per prize year, one sub-folder per apparatus |
 
 Every apparatus is a static page (HTML + JavaScript, three.js served locally). It makes no requests to other sites.
 Each folder's README says which quantities are drawn to be seen and which use real values or real ratios.
@@ -35,6 +35,7 @@ Each folder's README says which quantities are drawn to be seen and which use re
 | 1910 | A box of flying molecules: the ideal gas and van der Waals' two corrections (`1910/?d=box`)<br>Andrews' compression tube: carbon dioxide from gas to liquid (`1910/?d=andrews`)<br>Through a small hole: throttling, the inversion temperature and Dewar's liquid hydrogen (`1910/?d=throttle`) | [zh](https://timeobserver137.cyou/zh/writing/nobel-physics-1910/) · [en](https://timeobserver137.cyou/writing/nobel-physics-1910/) | A Century of Nobel Physics · 1910 |
 | 1911 | A small hole in a hot cavity: how black-body light changes with temperature (`1911/?d=cavity`)<br>Wien's mirror box: squeeze the light and it gets hotter (`1911/?d=box`)<br>A moving mirror: a mirror coming toward the light shortens its waves (`1911/?d=mirror`)<br>Taking the sun's temperature with the displacement law (`1911/?d=sun`)<br>Rubens and Kurlbaum's long waves: where Wien's formula is five times off (`1911/?d=reststrahlen`) | [zh](https://timeobserver137.cyou/zh/writing/nobel-physics-1911/) · [en](https://timeobserver137.cyou/writing/nobel-physics-1911/) | A Century of Nobel Physics · 1911 |
 | 1912 | Dalén's sun valve: a black rod against bright ones (`1912/?d=valve`)<br>The acetylene cylinder: dissolved in acetone, held in a porous mass (`1912/?d=cylinder`)<br>Dalén's flasher: one litre of gas, thousands of flashes (`1912/?d=flasher`)<br>Two rods in the sun: what goes in equals what goes out (`1912/?d=rods`)<br>A rail grows in the heat: extension = coefficient × length × rise (`1912/?d=rail`) | [zh](https://timeobserver137.cyou/zh/writing/nobel-physics-1912/) · [en](https://timeobserver137.cyou/writing/nobel-physics-1912/) | A Century of Nobel Physics · 1912 |
+| 1913 | A metal in liquid helium: the resistance that vanishes (`1913/?d=mercury`)<br>The helium liquefier of 1908 (`1913/?d=liquefier`)<br>The lead coil and its wall (`1913/?d=coil`)<br>A ring that keeps its current with no battery (`1913/?d=ring`)<br>The swing that turns: a pendulum in the cold (`1913/?d=pendulum`) | [zh](https://timeobserver137.cyou/zh/writing/nobel-physics-1913/) · [en](https://timeobserver137.cyou/writing/nobel-physics-1913/) | A Century of Nobel Physics · 1913 |
 
 ## Embedding
 
